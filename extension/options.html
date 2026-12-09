@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvo Settings</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body class="settings">
+  <div class="wrap">
+    <header>
+      <img src="logo.svg" alt="">
+      <div>
+        <h1>Nuvo Settings</h1>
+        <small>Light, private and always on.</small>
+      </div>
+    </header>
+
+    <!-- 1. Protection -->
+    <section class="panel" id="protection">
+      <h2><span class="chip" style="--chip:var(--accent);--chip-bg:var(--card-2)"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2.2c3 1.4 5.6 2.2 8 2.4V11c0 5.2-3.4 9-8 10.8C7.4 20 4 16.2 4 11V4.6c2.4-.2 5-1 8-2.4z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></svg></span>Protection</h2>
+      <div class="setting-row">
+        <div>
+          <strong>Website Protection</strong>
+          <small>Checks websites for phishing, scams, and unsafe links.</small>
+        </div>
+        <label class="switch">
+          <input id="enabledToggle" type="checkbox" aria-label="Enable website protection">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <label class="field">Website Security</label>
+      <p id="statusLine" class="status-line">Checking status…</p>
+
+      <details class="advanced-box" id="keybox">
+        <summary>Full verification with Google (optional, free)</summary>
+        <p class="notice">
+          On-device checks always run locally and do not use Google requests. Live Google threat protection requires your own valid Google Safe Browsing API key.
+          Google's free Safe Browsing usage is for non-commercial use only and is subject to Google's terms and quotas (not unlimited). Commercial products must use Google Web Risk or another suitable service.
+        </p>
+        <label class="field" for="apiKey">Google Safe Browsing API key</label>
+        <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="Paste your API key here">
+        <div class="actions">
+          <button class="pill-btn" id="saveKey">Save key</button>
+          <button class="pill-btn quiet" id="removeKey">Remove key</button>
+        </div>
+        <div class="toast" id="keyToast" role="status"></div>
+      </details>
+    </section>
+
+    <!-- 2. Suspicious History -->
+    <section class="panel" id="history">
+      <h2><span class="chip" style="--chip:var(--warn);--chip-bg:var(--warn-bg)"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.2v.1"/></svg></span>Suspicious history</h2>
+      <p>Websites Nuvo flagged as suspicious or dangerous during your browsing. You can block them individually or all at once.</p>
+
+      <div class="actions" style="margin-bottom:10px; flex-wrap:wrap; gap:8px; align-items:center;">
+        <label class="check-all-label" id="selectAllWrap" style="display:none; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="selectAll" style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;">
+          Select all
+        </label>
+        <button class="pill-btn" id="blockSelected" style="display:none;">Block Selected</button>
+        <button class="pill-btn quiet" id="clearHistory">Clear History</button>
+      </div>
+
+      <div class="toast" id="historyToast" role="status"></div>
+      <ul class="blocked-list" id="historyList"></ul>
+      <p class="empty" id="emptyHistory">No suspicious websites detected yet. Nuvo will list flagged sites here.</p>
+    </section>
+
+    <!-- 3. Focus Mode -->
+    <section class="panel" id="focus">
+      <h2><span class="chip" style="--chip:var(--focus);--chip-bg:var(--focus-bg)"><svg class="ico" viewBox="0 0 24 24"><path d="M8.6 16.2C7.6 10.6 11.6 7.4 16 7.6 16.4 12.2 13.2 16.6 8.6 16.2z"/><path d="M8 17l4-4"/></svg></span>Focus Mode</h2>
+      <p>Take a break from distractions. Focus on what matters.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong id="focusStateLabel">Focus Mode is OFF</strong>
+          <small id="focusCountdown">Pick a duration and toggle ON when you're ready.</small>
+        </div>
+        <label class="switch">
+          <input id="focusToggle" type="checkbox" aria-label="Toggle Focus Mode">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <label class="field" for="focusDuration">Focus duration</label>
+      <select id="focusDuration">
+        <option value="25">25 minutes — Quick Focus</option>
+        <option value="60">1 hour — Deep Focus</option>
+        <option value="120">2 hours — Stay Productive</option>
+        <option value="240">4 hours — No Distractions</option>
+        <option value="0">Until I turn it off</option>
+        <option value="custom">Custom duration…</option>
+      </select>
+
+      <div id="customDurationWrap" class="hidden">
+        <label class="field" for="customMinutes">Custom minutes (1–1440)</label>
+        <input type="number" id="customMinutes" min="1" max="1440" value="45">
+      </div>
+
+      <label class="field" for="focusInput">Saved distraction websites</label>
+      <div class="inline-add">
+        <input type="text" id="focusInput" placeholder="e.g. instagram.com, youtube.com, reddit.com">
+        <button class="pill-btn" id="addFocusBtn">Add</button>
+      </div>
+      <div class="toast" id="focusToast" role="status"></div>
+
+      <ul class="blocked-list" id="focusList"></ul>
+      <p class="empty hidden" id="emptyFocus">No distraction websites added yet. Add sites you want to stay away from.</p>
+    </section>
+
+    <!-- 4. Appearance -->
+    <section class="panel">
+      <h2><span class="chip" style="--chip:var(--brand2);--chip-bg:var(--card-2)"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></span>Appearance</h2>
+      <label class="field" for="theme">Theme</label>
+      <select id="theme">
+        <option value="system">Match system</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </section>
+
+    <!-- 5. Privacy -->
+    <section class="panel">
+      <h2><span class="chip" style="--chip:var(--safe);--chip-bg:var(--safe-bg)"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>Privacy</h2>
+      <ul class="privacy-list">
+        <li>Nuvo never collects browsing history, passwords, or personal data.</li>
+        <li>Statistics and blocked websites stay locally on your device.</li>
+        <li>Without a Google API key, nothing you browse ever leaves your device.</li>
+        <li>When live threat protection is active, visited web addresses (without private fragments) are sent to Google for verification.</li>
+      </ul>
+
+      <div class="actions" style="margin-top:14px">
+        <button class="pill-btn quiet" id="resetStats">Reset statistics</button>
+        <button class="pill-btn quiet" id="clearCache">Clear check cache</button>
+      </div>
+      <div class="toast" id="privacyToast" role="status"></div>
+
+      <label class="field" style="margin-top:14px">Blocked websites (<span id="blockedCount">0</span>)</label>
+      <ul class="blocked-list" id="blockedList"></ul>
+      <p class="empty hidden" id="emptyBlocked">No websites are blocked right now.</p>
+      <div class="actions" style="margin-top:10px">
+        <button class="pill-btn danger hidden" id="clearAll">Unblock all</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

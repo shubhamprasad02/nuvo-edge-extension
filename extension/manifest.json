@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Nuvo",
+  "short_name": "Nuvo",
+  "version": "1.2.1",
+  "description": "Nuvo scans every website you open and shows if it is safe, suspicious or dangerous. Light, private and friendly.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "webNavigation",
+    "declarativeNetRequest",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Nuvo",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

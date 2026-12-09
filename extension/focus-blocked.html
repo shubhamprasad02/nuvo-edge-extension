@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvo – Focus Mode</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body class="focus-page">
+  <main class="warn-card" role="status" aria-labelledby="heading">
+    <div class="warn-tile" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24">
+        <path d="M12 20V10"/>
+        <path d="M12 12c0-4 3.2-7 7-7 0 3.8-3 7-7 7z"/>
+        <path d="M12 15c0-3.5-2.8-6-6-6 0 3.3 2.5 6 6 6z"/>
+      </svg>
+    </div>
+
+    <h1 id="heading">Take a little break!</h1>
+    <span class="domain hidden" id="site"></span>
+
+    <p class="why">You're in Focus Mode right now.</p>
+    <p class="plain">This website is on your distraction list. You've got this. Stay focused!</p>
+
+    <p class="notice" id="countdown"></p>
+
+    <button id="back" class="btn primary">Back to Safety</button>
+  </main>
+
+  <script type="module" src="focus-blocked.js"></script>
+</body>
+</html>

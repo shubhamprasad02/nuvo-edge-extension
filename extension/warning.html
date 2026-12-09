@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvo – Website warning</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body class="warning" data-verdict="dangerous">
+  <main class="warn-card" role="alertdialog" aria-labelledby="heading" aria-describedby="why">
+    <div class="warn-tile" aria-hidden="true"><div class="tile pop shake" id="warnTile" data-state="dangerous"></div></div>
+
+    <h1 id="heading">Dangerous website blocked</h1>
+    <span class="domain" id="host">This website</span>
+
+    <p class="why" id="why">Nuvo found strong signs of a scam on this website.</p>
+    <p class="plain" id="plain">Dangerous sites can steal passwords, card details or install harmful software.</p>
+
+    <button id="back" class="btn primary">Go Back to Safety</button>
+    <button id="blockSite" class="btn secondary hidden">Block This Website</button>
+
+    <label class="ack" id="ackRow">
+      <input type="checkbox" id="ack">
+      <span>I understand this site may be dangerous and I still want to continue.</span>
+    </label>
+    <button id="continue" class="btn ghost" disabled>Continue Anyway</button>
+
+    <p class="toast" id="blockToast" role="status"></p>
+    <p class="notice" id="overrideNotice">Continuing lets this site open for 10 minutes. Nuvo will keep the warning for next time.</p>
+    <p class="notice hidden" id="attrib">
+      Advisory provided by Google. <a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener">Learn more</a>
+    </p>
+  </main>
+
+  <script type="module" src="warning.js"></script>
+</body>
+</html>

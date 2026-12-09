@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Nuvo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#8B7CFF"/>
+      <stop offset="1" stop-color="#2F9BFF"/>
+    </linearGradient>
+    <clipPath id="c"><path id="s" d="M12 2.2C15 3.6 17.6 4.4 20 4.6V11C20 16.2 16.6 20 12 21.8C7.4 20 4 16.2 4 11V4.6C6.4 4.4 9 3.6 12 2.2Z"/></clipPath>
+    <style>
+      .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+      @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+      @media (prefers-reduced-motion:reduce){.eye{animation:none}}
+    </style>
+  </defs>
+  <path d="M12 2.2C15 3.6 17.6 4.4 20 4.6V11C20 16.2 16.6 20 12 21.8C7.4 20 4 16.2 4 11V4.6C6.4 4.4 9 3.6 12 2.2Z" fill="url(#g)"/>
+  <g clip-path="url(#c)"><ellipse cx="10.3" cy="7.2" rx="5.2" ry="3.8" fill="#fff" fill-opacity=".18"/></g>
+  <ellipse class="eye" cx="9" cy="10.2" rx="1.35" ry="1.8" fill="#fff"/>
+  <ellipse class="eye" cx="15" cy="10.2" rx="1.35" ry="1.8" fill="#fff"/>
+  <path d="M9.4 13.2Q12 15.9 14.6 13.2" fill="none" stroke="#fff" stroke-width="1.55" stroke-linecap="round"/>
+  <circle cx="7.1" cy="13.3" r="1.2" fill="#FF96AA" fill-opacity=".55"/>
+  <circle cx="16.9" cy="13.3" r="1.2" fill="#FF96AA" fill-opacity=".55"/>
+</svg>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvo</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body class="popup">
+  <div class="card">
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="logo.svg" alt="">
+        <span class="wordmark">Nuvo</span>
+      </div>
+      <button id="settingsIcon" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero" id="status" data-state="scanning">
+      <div class="orb" id="orb">
+        <span class="ring"></span><span class="ring r2"></span>
+        <div class="tile" id="tile"></div>
+      </div>
+      <div class="site"><strong id="domain">…</strong></div>
+      <h2 id="title">Scanning</h2>
+      <p id="explain">Checking this website for threats.</p>
+      <p class="mode" id="mode"></p>
+      <button class="link-btn hidden" id="upgrade">Add a free Google key for full checks →</button>
+    </section>
+
+    <div class="stats-grid" aria-label="Protection statistics">
+      <div class="stat-box"><strong id="statChecked">0</strong><span>Checked</span></div>
+      <div class="stat-box"><strong id="statSuspicious">0</strong><span>Suspicious</span></div>
+      <div class="stat-box"><strong id="statBlocked">0</strong><span>Blocked</span></div>
+    </div>
+
+    <div class="row">
+      <div>
+        Protection
+        <small id="protectionLabel">On</small>
+      </div>
+      <label class="switch">
+        <input id="toggle" type="checkbox" aria-label="Protection on or off">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="popup-actions">
+      <button id="focusBtn" class="popup-btn">Focus Mode</button>
+      <button id="settingsBtn" class="popup-btn">Settings</button>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
